@@ -30,10 +30,25 @@ In order for the `bin/lldevconfig` script to launch salt correctly, salt must be
 
 to the script before any calls to `salt-call`.
 
-This will allow salt to function, but any part of the configuration that has a hardcoded file path may need to be updated to use the new prefix.  In my case the file `services/dnsmasq/dnsmasq-MacOS.sls` had two instances, diff:
+This will allow salt to function, but any part of the configuration that has a hardcoded file path may need to be updated to use the new prefix.  In my case the file `services/dnsmasq/dnsmasq-MacOS.sls` had two instances for dnsmasq configurations, and the `lessonly-test.conf` file needed to be manually moved from `/usr/local/etc/nginx/servers/lessonly-test.conf` to `/opt/homebrew/etc/nginx/servers/lessonly-test.conf`.
 
+### diff
+
+For reference, I've included the diff of changes I made to the lldevconfig repo:
 
 ```diff
+diff --git a/bin/lldevconfig b/bin/lldevconfig
+index 9732690..ae3859f 100755
+--- a/bin/lldevconfig
++++ b/bin/lldevconfig
+@@ -2,6 +2,7 @@
+
+ CURRENT_USER=`whoami`
+ CURRENT_HOME=$HOME
++export HOMEBREW_PREFIX=`brew --prefix`
+
+ if [ $# -eq 0 ]; then
+ salt-call -c ~/.lldev state.highstate --state-output=terse
 diff --git a/services/dnsmasq/dnsmasq-MacOS.sls b/services/dnsmasq/dnsmasq-MacOS.sls
 index fd2a054..ec8fd15 100644
 --- a/services/dnsmasq/dnsmasq-MacOS.sls
@@ -57,3 +72,5 @@ index fd2a054..ec8fd15 100644
          - require:
              - pkg: dnsmasq
 ```
+
+Note again that I also had to manually run `cp /usr/local/etc/nginx/servers/lessonly-test.conf /opt/homebrew/etc/nginx/servers/` afterwards to make sure the SSL configuration worked correctly.
