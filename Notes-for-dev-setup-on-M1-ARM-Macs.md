@@ -73,4 +73,4 @@ index fd2a054..ec8fd15 100644
              - pkg: dnsmasq
 ```
 
-Note again that I also had to manually run `cp /usr/local/etc/nginx/servers/lessonly-test.conf /opt/homebrew/etc/nginx/servers/` afterwards to make sure the SSL configuration worked correctly.
+Note again that I also had to manually run `cp /usr/local/etc/nginx/servers/lessonly-test.conf /opt/homebrew/etc/nginx/servers/` afterwards to make sure the SSL configuration worked correctly.  I think this can be fixed by editing the `pillar/MacOS.sls` config, but now that I have things working I haven't tried re-doing it all from a clean slate yet.
